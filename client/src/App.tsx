@@ -4,13 +4,18 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
+import Dashboard from "@/pages/Dashboard";
+import AdminSimulator from "@/pages/AdminSimulator";
 
 function Router() {
   return (
     <Switch>
-      {/* Add pages below */}
-      {/* <Route path="/" component={Home}/> */}
-      {/* Fallback to 404 */}
+      {/* Main Digital Signage View */}
+      <Route path="/" component={Dashboard} />
+      
+      {/* Hidden route for data simulation/testing */}
+      <Route path="/admin" component={AdminSimulator} />
+      
       <Route component={NotFound} />
     </Switch>
   );
