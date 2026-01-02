@@ -34,7 +34,14 @@ export default function Dashboard() {
   const [isAutoScroll, setIsAutoScroll] = useState(true);
   const [view, setView] = useState<'dashboard' | 'settings'>('dashboard');
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
-  const [time, setTime] = useState(new Date());
+  const [tempUnit, setTempUnit] = useState<'C' | 'F'>('C');
+
+  // Conversion helper
+  const convertTemp = (f: number | null | undefined) => {
+    if (f === null || f === undefined) return null;
+    if (tempUnit === 'C') return (f - 32) * 5 / 9;
+    return f;
+  };
 
   // Clock effect
   useEffect(() => {
@@ -267,8 +274,24 @@ export default function Dashboard() {
                   <div className="flex items-center justify-between p-3 sm:p-4 bg-white/5 rounded-lg sm:rounded-xl border border-white/10 gap-2">
                     <span className="text-white/80 text-sm sm:text-base">Temperature</span>
                     <div className="flex bg-black/20 rounded-lg p-1 flex-shrink-0">
-                      <button className="px-2 sm:px-3 py-1 rounded-md bg-white/20 text-white text-xs sm:text-sm font-medium">°F</button>
-                      <button className="px-2 sm:px-3 py-1 rounded-md text-white/50 text-xs sm:text-sm font-medium hover:text-white">°C</button>
+                      <button 
+                        onClick={() => setTempUnit('F')}
+                        className={clsx(
+                          "px-2 sm:px-3 py-1 rounded-md text-xs sm:text-sm font-medium transition-colors",
+                          tempUnit === 'F' ? "bg-white/20 text-white" : "text-white/50 hover:text-white"
+                        )}
+                      >
+                        °F
+                      </button>
+                      <button 
+                        onClick={() => setTempUnit('C')}
+                        className={clsx(
+                          "px-2 sm:px-3 py-1 rounded-md text-xs sm:text-sm font-medium transition-colors",
+                          tempUnit === 'C' ? "bg-white/20 text-white" : "text-white/50 hover:text-white"
+                        )}
+                      >
+                        °C
+                      </button>
                     </div>
                   </div>
                   <div className="flex items-center justify-between p-3 sm:p-4 bg-white/5 rounded-lg sm:rounded-xl border border-white/10 gap-2">
@@ -389,7 +412,7 @@ export default function Dashboard() {
                       <div className="flex flex-col">
                         <span className="text-xs sm:text-sm text-white/50 mb-1">Temperature</span>
                         <span className="text-2xl sm:text-4xl font-mono font-bold">
-                          {outdoorReading.temperature?.toFixed(1)}°
+                          {convertTemp(outdoorReading.temperature)?.toFixed(1)}°
                         </span>
                       </div>
                       
@@ -420,8 +443,8 @@ export default function Dashboard() {
                 >
                   <MetricCard 
                     label="Temp" 
-                    value={currentReading.temperature?.toFixed(1) || "--"} 
-                    unit="°F" 
+                    value={convertTemp(currentReading.temperature)?.toFixed(1) || "--"} 
+                    unit={`°${tempUnit}`} 
                     icon={<Thermometer className="w-5 h-5" />} 
                   />
                   <MetricCard 
