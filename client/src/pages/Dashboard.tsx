@@ -43,6 +43,8 @@ export default function Dashboard() {
     return f;
   };
 
+  const [time, setTime] = useState(new Date());
+
   // Clock effect
   useEffect(() => {
     const timer = setInterval(() => setTime(new Date()), 1000);
